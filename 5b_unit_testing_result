@@ -1,9 +1,0 @@
-theia@theiadocker-larissacande:/home/pr
-oject/final_project$ python3 test_emotion_detection.py 
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.554s
-
-OK
-theia@theiadocker-larissacande:/home/pr
-oject/final_project$ 
