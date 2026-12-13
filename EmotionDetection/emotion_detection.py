@@ -1,7 +1,10 @@
-import json
+
 import requests
+import json
+
 
 def emotion_detector(text_to_analyze):
+
     url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
 
     headers = {
@@ -14,6 +17,36 @@ def emotion_detector(text_to_analyze):
         }
     }
 
-    response = requests.post(url, headers=headers, json=input_json)
+    response = requests.post(
+        url,
+        headers=headers,
+        json=input_json
+    )
 
-    return response.text
+    if response.status_code == 400:
+        return {
+            'anger': None,
+            'disgust': None,
+            'fear': None,
+            'joy': None,
+            'sadness': None,
+            'dominant_emotion': None
+        }
+
+    formatted_response = json.loads(response.text)
+
+    emotions = formatted_response['emotionPredictions'][0]['emotion']
+
+    scores = {
+        'anger': emotions['anger'],
+        'disgust': emotions['disgust'],
+        'fear': emotions['fear'],
+        'joy': emotions['joy'],
+        'sadness': emotions['sadness']
+    }
+
+    dominant_emotion = max(scores, key=scores.get)
+
+    scores['dominant_emotion'] = dominant_emotion
+
+    return scores
