@@ -127,3 +127,17 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+2a_emotion_detection
+3b_formatted_output_test
+5b_unit_testing_result
+7a_error_handling_function
+2b_application_creation
+4b_packaging_test
+6a_server
+7b_error_handling_server
+3a_output_formatting
+5a_unit_testing
+8a_server_modified
+
+6b_deployment_test.png
